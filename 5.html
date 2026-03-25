@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thiệp Mời Kỉ Yếu</title>
+    <style>
+        /* Tối ưu cho mobile: chống tràn trang và căn giữa */
+        body {
+            background-color: #fff0f5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            touch-action: manipulation; /* Giúp iOS phản hồi click nhanh hơn */
+        }
+
+        #content-wrapper {
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.4);
+            border: 2px solid #ffb6c1;
+        }
+
+        h1 { color: #ff1493; margin-top: 0; font-size: 24px; }
+        .sub-title { color: #ff69b4; font-weight: bold; margin-bottom: 20px; }
+        .info { text-align: left; margin-bottom: 20px; color: #555; font-size: 15px; line-height: 1.6; }
+
+        .btn-group { 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            margin-top: 20px;
+            position: relative;
+            min-height: 50px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            /* Fix cho iOS: đảm bảo nút có thể bấm được */
+            -webkit-appearance: none;
+            display: inline-block;
+        }
+
+        .btn-yes { background-color: #ff69b4; color: white; }
+        .btn-no { background-color: #eee; color: #888; transition: all 0.2s ease; }
+
+        /* Bảng Tâm Sự */
+        #tam-su-card {
+            display: none;
+            animation: zoomIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .confession-text {
+            font-style: italic;
+            color: #444;
+            line-height: 1.6;
+            background: #fffafa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff69b4;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .heart { position: fixed; color: #ffb6c1; animation: fall linear forwards; pointer-events: none; z-index: 1; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <div id="content-wrapper">
+        <div class="card" id="invitationCard">
+            <h1>Thiệp Mời</h1>
+            <div class="sub-title">Lễ Kỉ Yếu Lớp 12A1</div>
+            <p>Kính mời bạn: <b>Nguyễn Văn A</b></p>
+            
+            <div class="info">
+                <p>📅 <b>25/05/2026</b></p>
+                <p>📍 <b>Sảnh lớn trường ABC</b></p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-yes" onclick="showSurprise()">Tham gia</button>
+                <button class="btn btn-no" id="noBtn" onclick="trollNo()">Không đi</button>
+            </div>
+            <p id="counter" style="font-size: 11px; color: #ff69b4; margin-top: 15px;">Lượt bấm: 0/50</p>
+        </div>
+
+        <div class="card" id="tam-su-card">
+            <img src="anh.jpg.jfif" class="photo-frame" alt=""> 
+            <h2 style="color: #ff1493; font-size: 20px;">Gửi bạn... ❤️</h2>
+            <div class="confession-text">
+                "Ba năm cấp 3 trôi qua như một cơn mưa rào. Cảm ơn bạn đã là một phần thanh xuân rực rỡ của mình. 
+                Dù sau này mỗi người một hướng, hãy luôn nhớ về những kỷ niệm đẹp nhất dưới mái trường này nhé!"
+            </div>
+            <p style="font-size: 13px; color: #ff69b4; margin-top: 15px;">Hẹn gặp bạn ở buổi lễ nhé!</p>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+
+        // Xử lý nút "Không đi" cho cả cảm ứng (Touch) và chuột (Click)
+        function trollNo() {
+            count++;
+            const btn = document.getElementById('noBtn');
+            const counterText = document.getElementById('counter');
+            counterText.innerText = `Lượt bấm: ${count}/50`;
+
+            // Tính toán vị trí ngẫu nhiên nhưng không để nút văng ra khỏi màn hình
+            const padding = 50;
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding);
+            
+            btn.style.position = "fixed";
+            btn.style.left = Math.max(0, x) + "px";
+            btn.style.top = Math.max(0, y) + "px";
+            btn.style.zIndex = "9999";
+
+            let scale = 1 - (count * 0.018);
+            btn.style.transform = `scale(${Math.max(scale, 0.4)})`;
+
+            if (count >= 50) {
+                btn.style.display = "none";
+            }
+        }
+
+        function showSurprise() {
+            // Ẩn thiệp mời và hiện tâm sự
+            document.getElementById('invitationCard').style.display = 'none';
+            document.getElementById('tam-su-card').style.display = 'block';
+
+            // Tạo tim bay
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Tạo tim bay nhẹ nhàng lúc đầu
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
